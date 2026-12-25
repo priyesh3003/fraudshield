@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FraudShield | Transaction Monitor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">F</span><span>FraudShield</span></div>
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav-link active" href="#overview">▦ &nbsp; Overview</a>
+    <a class="nav-link" href="#transactions">↔ &nbsp; Transactions</a>
+    <a class="nav-link" href="#alerts">⚑ &nbsp; Fraud alerts</a>
+    <a class="nav-link" href="#investigations">🔍 &nbsp; Investigations</a>
+    <a class="nav-link" href="#reports">📊 &nbsp; Reports & Analytics</a>
+    <div class="sidebar-note"><strong>Demo environment</strong><br><span>Sample transactions only</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">RISK MONITORING</p><h1>Overview</h1></div>
+      <div class="admin-chip"><span class="online-dot"></span> Admin workspace</div>
+    </header>
+
+    <section class="intro">
+      <div><h2>Transaction monitoring</h2><p>Review activity and identify transactions that may need attention.</p></div>
+      <button class="primary-btn" id="showFormBtn">＋ New transaction</button>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>Total transactions</span><strong id="totalTransactions">—</strong><small>All analysed transactions</small></article>
+      <article class="stat-card"><span>Transaction value</span><strong id="totalAmount">—</strong><small>Combined transaction amount</small></article>
+      <article class="stat-card"><span>High-risk transactions</span><strong id="highRisk">—</strong><small>Require closer review</small></article>
+      <article class="stat-card"><span>Open alerts</span><strong id="openAlerts">—</strong><small>Awaiting investigation</small></article>
+    </section>
+
+    <section class="panel form-panel hidden" id="transactionFormPanel">
+      <div class="panel-heading"><div><h3>Add a transaction</h3><p>Use demo account IDs 1001 or 1002.</p></div><button class="icon-btn" id="closeFormBtn">✕</button></div>
+      <form id="transactionForm" class="form-grid">
+        <label>Account ID<input name="accountId" type="number" value="1001" required></label>
+        <label>Amount (₹)<input name="amount" type="number" min="1" step="0.01" placeholder="e.g. 25000" required></label>
+        <label>Transaction type<select name="transactionType"><option>UPI</option><option>Card</option><option>Bank Transfer</option></select></label>
+        <label>Location<input name="location" value="Ludhiana" required></label>
+        <label class="full">Device ID<input name="deviceId" value="device-001" required></label>
+        <div class="full form-actions"><button class="primary-btn" type="submit">Analyse transaction</button><span id="formMessage" class="message"></span></div>
+      </form>
+    </section>
+
+    
+<section class="content-grid">
+
+  <!-- Recent Transactions -->
+  <div class="panel" id="transactions">
+    <div class="panel-heading">
+      <div>
+        <h3>Recent transactions</h3>
+        <p>Latest activity recorded in the system</p>
+      </div>
+      <button class="text-btn" id="refreshBtn">Refresh ↻</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Transaction</th>
+            <th>Account</th>
+            <th>Amount</th>
+            <th>Risk</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="transactionsBody">
+          <tr>
+            <td colspan="5">Loading transactions…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Fraud Alerts -->
+  <div class="panel" id="alerts">
+    <div class="panel-heading">
+      <div>
+        <h3>Recent fraud alerts</h3>
+        <p>Medium and high-risk activity</p>
+      </div>
+    </div>
+
+    <div id="alertsList" class="alerts-list">
+      <p class="muted">Loading alerts…</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- Investigation Management -->
+<section class="panel investigation-panel" id="investigations">
+<div class="investigation-actions">
+  <button class="text-btn" id="refreshInvestigationsBtn">
+    Refresh ↻
+  </button>
+
+  <button class="primary-btn" id="showInvestigationFormBtn">
+    + New Investigation
+  </button>
+</div>
+
+<div class="investigation-form hidden" id="investigationFormPanel">
+  <h4>Create Investigation</h4>
+
+  <form id="investigationForm" class="form-grid">
+
+    <label>
+      Transaction ID
+      <input
+        type="number"
+        name="transactionId"
+        min="1"
+        placeholder="Enter transaction ID"
+        required
+      >
+    </label>
+
+    <label>
+      Investigation Outcome
+      <select name="outcome">
+        <option value="IN_REVIEW">In Review</option>
+        <option value="CONFIRMED_SUSPICIOUS">Confirmed Suspicious</option>
+        <option value="FALSE_ALARM">False Alarm</option>
+      </select>
+    </label>
+
+    <label class="full">
+      Investigation Notes
+      <textarea
+        name="note"
+        rows="3"
+        placeholder="Describe your investigation findings..."
+        required
+      ></textarea>
+    </label>
+
+    <div class="full form-actions">
+      <button type="submit" class="primary-btn">
+        Save Investigation
+      </button>
+
+      <button type="button" class="text-btn" id="cancelInvestigationBtn">
+        Cancel
+      </button>
+
+      <span id="investigationFormMessage" class="message"></span>
+    </div>
+
+  </form>
+</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Investigation ID</th>
+          <th>Transaction</th>
+          <th>Amount</th>
+          <th>Risk Score</th>
+          <th>Risk Level</th>
+          <th>Detection Reasons</th>
+          <th>Investigation Note</th>
+          <th>Outcome</th>
+          <th>Created</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="investigationsBody">
+        <tr>
+          <td colspan="10">Loading investigations...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- Reports and Analytics -->
+<section class="panel reports-panel" id="reports">
+
+  <div class="panel-heading">
+    <div>
+      <h3>Reports & Analytics</h3>
+      <p>Understand transaction activity and fraud detection performance.</p>
+    </div>
+    <button class="text-btn" id="refreshAnalyticsBtn">Refresh ↻</button>
+  </div>
+
+  <div class="analytics-grid">
+
+    <article class="analytics-card">
+      <h4>Risk distribution</h4>
+      <div id="riskChart" class="chart-content">Loading...</div>
+    </article>
+
+    <article class="analytics-card">
+      <h4>Alert status distribution</h4>
+      <div id="alertChart" class="chart-content">Loading...</div>
+    </article>
+
+    <article class="analytics-card">
+      <h4>Investigation outcomes</h4>
+      <div id="investigationChart" class="chart-content">Loading...</div>
+    </article>
+
+    <article class="analytics-card">
+      <h4>Last 7 days activity</h4>
+      <div id="dailyChart" class="chart-content">Loading...</div>
+    </article>
+
+  </div>
+</section>
+
+
+<p class="footer-note">
+  FraudShield is an educational prototype. Risk scores are illustrative
+  and do not represent a real banking decision.
+</p>
+
+
+  <script src="js/app.js"></script>
+</body>
+</html>
